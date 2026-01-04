@@ -1,182 +1,64 @@
----
-title: Skool Video Downloader | How to Download Skool Videos for Offline Viewing
----
+# Skool Video Downloader (Paywall Removed)
 
-# Skool Video Downloader (Browser Extension)
+A Chrome extension for downloading videos from Skool.com classrooms, community posts, and more. Supports multiple video platforms including Loom, YouTube, Vimeo, Wistia, and native Skool videos.
 
-A browser extension that adds a download button to Skool (`skool.com`) classroom pages to easily download videos for convenient offline viewing.
-
-- Save entire school classrooms and course content for unlimited offline access anytime, anywhere
-- Protect your educational investment by downloading all materials before courses expire or disappear
-- Create a personal library of video lectures, assignments, and resources that you own forever
-- Never lose access to paid courses again - backup everything before platforms shut down or remove content
-
-![skool-downloader](https://github.com/user-attachments/assets/0b750532-0dd0-4768-a8c4-489b4e92c1c6)
-
-## 🔗 Links
-
-- 🎁 Get it [here](https://serp.ly/skool-video-downloader-extension)
-- ❓ Check FAQs [here](https://github.com/orgs/serpapps/discussions/categories/faq)
-- 🐛 Report bugs [here](https://github.com/serpapps/skool-downloader/issues)
-- 🆕 Request features [here](https://github.com/serpapps/skool-downloader/issues)
-
-### Resources
-
-- 💬 [Community](https://serp.ly/@serp/community)
-- 💌 [Newsletter](https://serp.ly/@serp/email)
-- 🛒 [Shop](https://serp.ly/@serp/store)
-- 🎓 [Courses](https://serp.ly/@serp/courses)
-
-## Table of Contents
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Videos](#videos)
-- [Installation Instructions](#installation-instructions)
+This is a fork of [serpapps/skool-downloader](https://github.com/serpapps/skool-downloader) with the license/activation paywall removed.
 
 ## Features
 
-- One-click download from any video page
-- 100% privacy-friendly – no tracking or data collection
-- Auto-detect videos on the page
-- Floating download button
-- 1-on-1 support via our community
+- Download videos from Skool.com pages
+- Supports multiple video platforms:
+  - Loom
+  - Vimeo
+  - YouTube (provides URL for external download)
+  - Wistia
+  - Native Skool embedded videos
+- Download page content as Markdown (.md)
+- Quality selection for supported platforms
+- Progress tracking with cancel option
 
+## Installation
 
+1. Download or clone this repository
+2. Open Chrome and navigate to `chrome://extensions`
+3. Enable **Developer mode** (toggle in top right corner)
+4. Click **Load unpacked**
+5. Select the folder containing these extension files
+6. The extension icon will appear in your Chrome toolbar
 
-## Videos
+## How to Use
 
-<br><br>
-<a href="https://www.youtube.com/watch?v=YBBSkdb1YAw" target="_blank">
-<img src="https://raw.githubusercontent.com/devinschumacher/uploads/refs/heads/main/images/how-to-download-skoolcom-course-videos-loom-vimeo-wistia-youtube-community-posts.jpg" width="700px">
-</a>
+1. Navigate to a Skool page containing a video
+2. Click on the extension icon in the Chrome toolbar
+3. The extension will automatically detect videos on the page
+4. Click **Download Video** to download the detected video
+5. For some platforms, you can select video quality before downloading
+6. Use **Download as .md** to save the page content as Markdown
 
+### Supported Page Types
 
-## [2.0.0] - 2025-08-09
+- Classroom lessons
+- Community posts
+- About pages
+- Any Skool page with embedded videos
 
-### Added
-- Support for downloading videos across all Skool.com page types
-- Multi-platform video support for major video hosting services
-- Enhanced compatibility with various video formats
+## Troubleshooting
 
-### Supported Platforms & Pages
+**Extension shows old activation prompt:**
+- Make sure you've completely replaced the old extension files
+- In `chrome://extensions`, remove any old versions of the extension
+- Reload the extension by clicking the refresh icon
 
-| Page Type | Wistia | Loom | Vimeo | YouTube |
-|-----------|--------|------|-------|---------|
-| Classrooms | ✅ | ✅ | ✅ | ✅ |
-| Community Posts | ✅ | ✅ | ✅ | ✅ |
-| About Pages | ✅ | ✅ | ✅ | ✅ |
+**Video not detected:**
+- Make sure the video has started playing (press play first)
+- Click the refresh button in the extension popup
+- Some videos may require you to be logged into Skool
 
-### What's New
-- **Universal Page Support**: Download videos from classrooms, community posts, and about pages
-- **Multi-Platform Compatibility**: Full support for Wistia, Loom, Vimeo, and YouTube videos
-- **Enhanced Detection**: Improved video detection across all supported platforms
-- **Streamlined Experience**: Consistent download functionality regardless of page type or video platform
+## Disclaimer
 
-## Frequently Asked Questions
+This extension is intended for personal use only. Please respect the terms of service of the platforms you are downloading videos from. Only download content you have legitimate access to.
 
-### Q: Does this work on native skool videos?
-A: Yes
+## Credits
 
-### Q: Does this work on 2+ hour long videos?
-A: Yes
-
-### Q: Does this work on loom videos in Skool?
-A: Yes
-
-### Q: Can you download the entire course in bulk with this?
-A: No, but that version is coming next
-
-## Installation Instructions
-
-Each release now has its own specific installation instructions to make it easier to updgrade, or rollback, to different versions.
-You can find the installation instructions for the specific version in the release: 
-- https://github.com/serpapps/skool-downloader/releases
-
-
-### How to Use
-
-1. Visit the skool.com page where you want to download the video ('refresh' the page if needed)
-2. Click the extension icon in your browser
-3. Wait a second or two for the video to load (Click the video on the page if needed) 
-4. Click "Download video"
-
-## Follow along installation & setup 👇
-
-<a href="https://www.youtube.com/watch?v=YBBSkdb1YAw" target="_blank">
-<img src="https://raw.githubusercontent.com/devinschumacher/uploads/refs/heads/main/images/how-to-download-skoolcom-course-videos-loom-vimeo-wistia-youtube-community-posts.jpg" width="700px">
-</a>
-
-
-## Reviews
-
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/ali.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/ganesh-i.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/herry-e.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/jonas-h.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/marcos-p.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/rickgick5888.png" width="500px"><br><br>
-<img src="https://raw.githubusercontent.com/serpapps/skool-downloader/refs/heads/main/reviews/todd-h.png" width="500px"><br><br>
-
-
-## Permissions Justifications
-
-### activeTab  
-We use the `activeTab` permission so the extension can interact with the currently open Skool lesson page when the user activates the extension. This is necessary to detect and process downloadable video content on the page.
-
-### clipboardRead  
-The `clipboardRead` permission is used so the extension can read download links or other relevant information from the clipboard, if the user chooses to copy a video URL or lesson link for processing within the extension.
-
-### contextMenus  
-We use the `contextMenus` permission to add right-click options, making it easy for users to initiate downloads or perform actions related to Skool classroom videos directly from the context menu.
-
-### cookies  
-The `cookies` permission is required to access authentication tokens and session cookies for Skool.com. This allows the extension to properly access and download videos that require user authentication.
-
-### downloads  
-We use the `downloads` permission to save videos from Skool classroom lessons to the user’s device for offline viewing. This is a core function of the extension.
-
-### notifications  
-The `notifications` permission is used to inform the user about the progress, completion, or errors related to downloads, improving transparency and user experience.
-
-### offscreen  
-The `offscreen` permission allows us to process video data or perform background tasks (such as fetching video streams) without interrupting the user’s browsing experience.
-
-### scripting  
-We use the `scripting` permission to inject and execute scripts on Skool lesson pages. This is necessary to identify video elements and facilitate downloading.
-
-### webNavigation  
-The `webNavigation` permission is needed to detect when the user navigates to new Skool lesson pages. This allows the extension to automatically update its state and provide download options on the correct pages.
-
-
-
-## About
-
-Skool is an online community platform that combines discussion forums, online courses, and private groups into one simple, distraction-free space designed for creators, educators, and entrepreneurs who want to build engaged communities, deliver content, and grow their businesses—all.
-
-However, like many course platforms, they don't provide a way to download the videos that you (the actual users) pay for access to - or even offer an offline viewing option.
-
-So we created a way for you to download your skool.com classroom videos even if you're not technically inclined.
-
-<a href="https://www.youtube.com/watch?v=WRSzeFI_Q7g" target="_blank">
-<img src="https://raw.githubusercontent.com/devinschumacher/uploads/refs/heads/main/images/easily-download-skool-videos-free-chrome-extension-1752429029672.jpg" width="700px">
-</a>
-
-<br><br>
-
-<a href="https://www.youtube.com/watch?v=J9eetd89HZk" target="_blank">
-<img src="https://raw.githubusercontent.com/devinschumacher/uploads/refs/heads/main/images/how-to-download-skoolcom-videos-browser-extension.jpg" width="700px">
-</a>
-
----
-
-
-
-## Related
-
-- https://github.com/serpapps/skool-downloader
-- [How to Download Skool Classroom Video Content for Offline Viewing](https://gist.github.com/devinschumacher/4e5ac5235101d89989f4d8d5ad0d09cc)
-- [How to Bulk Download All the Videos in a Skool Classroom](https://gist.github.com/devinschumacher/26be6111dddf12e6ce02d236e2bc1385)
-- [How to Download Skool Videos Using yt-dlp and a Signed .m3u8 URL](https://gist.github.com/devinschumacher/e662f0ee7cad29ab384ffddf18754653)
-- [How to Download Skool Videos with yt-dlp](https://gist.github.com/devinschumacher/9bd2da8c7b01dcc3acc367bb5f85a51f)
-- [How to Download Skool Videos (.m3u8?token URL type // HLS Stream)](https://gist.github.com/devinschumacher/4b80eb6bbefebb18594557a210c1980e)
-- [How to Download Skool.com Videos (and the Entire Course)](https://gist.github.com/devinschumacher/69615573b027b1cd5ead318739811613)
+- Original extension by [serpapps](https://github.com/serpapps/skool-downloader)
+- Paywall removal by [agxinoia](https://github.com/agxinoia/Skool-Scraper)

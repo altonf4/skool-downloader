@@ -1,0 +1,108 @@
+# Fix Download Progress Issue for Loom DASH Streams
+
+## Problem Description
+When processing DASH streams for Loom videos, the UI continues to show "downloading" or "progressing" status even after the download has completed. The root cause was found to be an issue with the activeDownloads counter management.
+
+## Root Cause Analysis
+
+### Key Issues Identified:
+
+1. **Improper Counter Management for DASH Downloads**
+   - The `activeDownloads` counter was being incremented correctly at the start of downloads
+   - For DASH streams, the counter was intended to be decremented via `DOWNLOAD_COMPLETE_NOTIFICATION` or `MERGE_SEPARATE_AV_RESPONSE`
+   - However, the finally block in `downloadVideo()` was not properly handling the decrement logic
+
+2. **Flawed Finally Block Logic**
+   - **Location**: `loom-handler.js:307-314`
+   - **Issue**: The finally block checked `if (globalState.activeDownloads === 0)` but never actually decremented the counter
+   - **Result**: DASH downloads left the counter incremented, causing the UI to show perpetual "downloading" status
+
+3. **Ambiguous Download Type Tracking**
+   - The code couldn't distinguish between regular downloads and DASH downloads
+   - This led to inconsistent counter management strategies
+
+## Solution Implemented
+
+### Changes Made to `loom-handler.js`:
+
+1. **Added DASH Download Tracking**
+   ```javascript
+   // Track if this is a DASH download to handle counter properly
+   let isDashDownload = false;
+   ```
+
+2. **Set Flag for DASH Downloads**
+   ```javascript
+   if (downloadUrl.includes(".m3u8")) {
+     isDashDownload = true; // HLS with separate A/V tracks goes through DASH processing
+     await this.downloadHLS(/* ... */);
+   } else if (downloadUrl.includes(".mpd")) {
+     isDashDownload = true;
+     await this.downloadDASH(/* ... */);
+   }
+   ```
+
+3. **Fixed Finally Block Logic**
+   ```javascript
+   finally {
+     const globalState = this.utils.getGlobalState();
+     
+     // Only decrement for non-DASH downloads or if DASH processing failed before completion
+     if (!isDashDownload) {
+       this.utils.setGlobalState({
+         activeDownloads: Math.max(0, globalState.activeDownloads - 1),
+       });
+       console.log(`=Ê Non-DASH download completed, active downloads: ${Math.max(0, globalState.activeDownloads - 1)}`);
+     } else {
+       console.log(`=Ê DASH download completed - counter managed by DOWNLOAD_COMPLETE_NOTIFICATION`);
+     }
+     
+     // Close offscreen document if no active downloads remain
+     const updatedState = this.utils.getGlobalState();
+     if (updatedState.activeDownloads === 0) {
+       this.utils.closeOffscreenDocument();
+     }
+   }
+   ```
+
+4. **Removed Duplicate DOWNLOAD_COMPLETE_NOTIFICATION**
+   - Removed redundant notification sending in DASH processing to prevent confusion
+
+## How the Fix Works
+
+### For DASH Downloads:
+1. `activeDownloads` is incremented at start (`downloadVideo()`)
+2. `isDashDownload` flag is set to `true`
+3. DASH processing handles the download
+4. Upon completion, offscreen script sends `MERGE_SEPARATE_AV_RESPONSE`
+5. Background script receives response and decrements `activeDownloads`
+6. Finally block sees `isDashDownload = true` and skips decrementing (avoiding double-decrement)
+7. UI properly updates to show completion
+
+### For Regular Downloads:
+1. `activeDownloads` is incremented at start
+2. `isDashDownload` remains `false`
+3. Regular download completes
+4. Finally block sees `isDashDownload = false` and decrements counter
+5. UI properly updates
+
+## Files Modified
+- `skool-downloader/handlers/loom-handler.js`
+
+## Testing Recommendations
+1. Test Loom videos with DASH streams (.mpd URLs)
+2. Test Loom videos with HLS streams that have separate audio/video tracks
+3. Test regular Loom video downloads (direct URLs)
+4. Verify UI progress indicator properly resets after each download type
+5. Test multiple concurrent downloads to ensure counter accuracy
+
+## Expected Outcome
+- DASH stream downloads will now properly reset the progress indicator after completion
+- No more perpetual "downloading" status in the UI
+- Consistent counter management across all download types
+- Proper cleanup of offscreen documents when no downloads are active
+
+## Additional Notes
+- The background script's handling of `MERGE_SEPARATE_AV_RESPONSE` and `DOWNLOAD_COMPLETE_NOTIFICATION` was already correct
+- The fix maintains backward compatibility with existing download flows
+- Error handling preserves the original counter decrement behavior for failed downloads

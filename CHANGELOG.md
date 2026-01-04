@@ -51,7 +51,7 @@
 6. Install the 'skool downloader extension' by clicking "Load unpacked" and choosing the 'skool downloader extension' folder on your computer (the FOLDER, not the .zip)
 7.  Pin the extension to chrome by clicking the puzzle looking icon thing and then the 'pin' icon
 
-> Note: The first time you load the extension you will be prompted to enter your email & license key (this was sent to your email address that you purchased with).
+> Note: This version has the activation/license requirement removed. You can use the extension immediately after installation.
 
 ### How to Use
 
